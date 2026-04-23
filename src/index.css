@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Core palette - warm wood & ink theme */
+    --background: 30 20% 12%;
+    --foreground: 36 30% 88%;
+
+    --card: 30 18% 16%;
+    --card-foreground: 36 30% 88%;
+
+    --popover: 30 18% 16%;
+    --popover-foreground: 36 30% 88%;
+
+    --primary: 36 60% 55%;
+    --primary-foreground: 30 20% 10%;
+
+    --secondary: 30 15% 22%;
+    --secondary-foreground: 36 30% 88%;
+
+    --muted: 30 12% 20%;
+    --muted-foreground: 30 15% 55%;
+
+    --accent: 36 50% 45%;
+    --accent-foreground: 36 30% 95%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 30 15% 25%;
+    --input: 30 15% 25%;
+    --ring: 36 60% 55%;
+    --radius: 0.75rem;
+
+    /* Board tokens */
+    --board: 35 55% 58%;
+    --board-line: 30 30% 30%;
+    --board-dot: 30 30% 28%;
+
+    /* Stone tokens */
+    --stone-black: 0 0% 8%;
+    --stone-white: 0 0% 95%;
+    --stone-black-highlight: 0 0% 25%;
+    --stone-white-highlight: 0 0% 80%;
+
+    /* Shadows */
+    --shadow-stone-black: 2px 3px 6px hsl(0 0% 0% / 0.6);
+    --shadow-stone-white: 2px 3px 6px hsl(0 0% 0% / 0.25), inset 0 -2px 4px hsl(0 0% 0% / 0.08);
+    --shadow-board: 0 20px 60px -12px hsl(0 0% 0% / 0.5), 0 8px 20px -6px hsl(0 0% 0% / 0.3);
+    --shadow-panel: 0 8px 30px -8px hsl(0 0% 0% / 0.35);
+
+    /* Gradients */
+    --gradient-board: radial-gradient(ellipse at 30% 20%, hsl(35 60% 65%), hsl(35 50% 52%) 60%, hsl(33 45% 45%));
+    --gradient-stone-black: radial-gradient(circle at 35% 30%, hsl(0 0% 30%), hsl(0 0% 8%) 60%);
+    --gradient-stone-white: radial-gradient(circle at 35% 30%, hsl(0 0% 100%), hsl(0 0% 88%) 60%);
+
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Noto Serif SC', serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  .board-surface {
+    background: var(--gradient-board);
+    position: relative;
+  }
+
+  .board-surface::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 20px,
+        hsl(30 40% 45% / 0.08) 20px,
+        hsl(30 40% 45% / 0.08) 21px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 40px,
+        hsl(30 40% 45% / 0.05) 40px,
+        hsl(30 40% 45% / 0.05) 41px
+      );
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .stone-black {
+    background: var(--gradient-stone-black);
+    @apply shadow-stone-black;
+  }
+
+  .stone-white {
+    background: var(--gradient-stone-white);
+    @apply shadow-stone-white;
+  }
+
+  .stone-last-move {
+    position: relative;
+  }
+
+  .stone-last-move::after {
+    content: '';
+    position: absolute;
+    inset: 35%;
+    border-radius: 50%;
+    background: hsl(var(--destructive));
+    opacity: 0.9;
+  }
+
+  .win-stone {
+    @apply animate-win-flash;
+  }
+}
